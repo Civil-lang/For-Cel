@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letters I don't have the balls to give to you face to face</title>
+<meta name="claude:search" content="A love letter card tucked at the left edge of a soft green page. Hover or tap it and it slides to the middle to be read.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.nav{
+  position:fixed;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  z-index:99999;
+  font-weight:700;
+  color:#222;
+  text-decoration:none;
+  background:#19a0c9;
+  padding:.3rem 1rem;
+  box-shadow:2px 3px 8px #0004
+}
+.nav:hover{box-shadow:4px 8px 18px #0004}
+.nav:focus-visible{outline:3px solid #2f5fb3;outline-offset:3px}
+.nav.back{left:16px}
+.nav.next{right:16px}
+:root{color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html,body{
+  height:100%;margin:0}
+body{
+  overflow:hidden;
+  font:21px/1.5 Gaegu,cursive;
+  color:#222;
+  background:repeating-linear-gradient(0deg,#0000 0 3px,#ffffff38 3px 5px),repeating-linear-gradient(90deg,#0000 0 3px,#6b8f4530 3px 5px),#c5d89a
+}
+.hint{
+  text-align:center;
+  margin:0;
+  padding:1rem
+}
+.card-letter{
+  position:fixed;
+  top:50%;
+  left:0;
+  box-sizing:border-box;
+  width:min(340px,100vw - 100px);
+  height:min(440px,75vh);
+  background:#f8f1e6;
+  box-shadow:3px 4px 12px #0005;
+  cursor:pointer;
+  will-change:transform;
+  transition:transform .95s cubic-bezier(.22,1,.36,1),box-shadow .95s ease,z-index 0s .3s
+}
+.card-letter.up{
+  box-shadow:6px 14px 28px #0004;
+  transition-delay:0s
+}
+.letter-text{
+  height:100%;
+  box-sizing:border-box;
+  overflow-y:auto;
+  padding:30px;
+  background:repeating-linear-gradient(#0000 0 31px,#b9cbe0 31px 32px)
+}
+.card-letter:focus-visible{
+  outline:3px solid #2f5fb3
+}
+@media(prefers-reduced-motion:reduce){.card-letter{transition:none}}
+</style>
+</head>
+<body>
+<p class="hint">Tap the letters on the left, one at a time</p>
+<div id="letters"></div>
+<a class="nav back" href="home.html">← back</a>
+<a class="nav next" href="more.html">next →</a>
+<script>
+// Put your letters here. The first one is on top of the stack.
+const LETTERS = [
+  "I really am so proud of you, Cel. You've been working so hard despite it being the holidays and I can't help but just be adored by the way you work so hard despite being tired.\nAlways,\n\nBenz",
+  "Hi babyy,\n\nChristmas just finished and I can't help but be happy I that I was able to share a bit of the time with you. Did you know that you were the reason why my Christmas was merry? Man, I miss you so much. I can't wait to meet you again.\nAlways,\n\nYour Angel",
+  "Hi babhh,\n\nSURPRISEEEE!! I know we already had an old website going and I was still working on it but I kept fucking up the CSS and JavaScript on it that I opted on making a new one instead. Alam mo ba baby na because of you, I started enjoyuing things I thought I could never enjoy. You undoubtedly brought joy into my life. You will forever have a special place within my soul. The biggest space I could ever give.\n\nAlways,\nNag-iisang baby mo",
+  "Hello Cel,\n\nI'm not apologizing because I want you to forgive but I want you to know where I am coming from. This letter isn't about me making excuses, rather it's me wanting you to understand. Baby, I really am sorry for trying to make you decide for me. I tried to make you tell me to stay and it's obvious that intention was wrong. I assure you, this will never happern again. This is gonna seem so out of place but I want you to be able to read these thoughts of mine. I know you're dissappointed in me, but I hope you can forgive me. Baby, ditching our movie night never was in my intention, I would've told you days before that had I known this would happen. Celyn, I really needed that extra 20 minutes not just to make bawi to them but it was also for me. Baby kasi I haven't slept at all yet and I was up whole early morning just to try and understand the materials you gave me. Baby kasi I don't wanna rely on ai when I do your gizmo that's why I try to understand it muna para pag magiinput nako ng queestions eh I actually know whats right so I can correct it. After that, I drove to Sual diba? Pinaayos ko atm ko baby and I was already very tired nun then around 12:30-1:00pm na ako nakaalis to go to Dagupan baby. I didn't go there just to stroll around eh. I went there so I can check whether the line in Foam wouldn't be as long para I know whether I should change our plans or not. Baby the 2 and  hour traffic took a toll on me papunta palang. I was very tired na baby tapos paguwi I still had chores to do. I know you never asked for any of this pero kasi baby I want to tell you my side why that 20 minutes mattered to me too. I wanted to relax a little both with the two of them din lalo na it has been months and we all barely message each other sa gc. I know we had plans pero baby I hope you understand why I asked for 20 minutes. I wqs hella ready to leave them naman but I already know we had established that. \n\nI'm sorry for all of this and I do hope you understand.  \n\nAlways,\nAngel",
+  "Hello BABYYYY,\n\nI know I say this a lot but I find comfort in your presence that I cannot find anywhere else. You made me feel understood even on the things I never meant to show anybody else. I am so happy It's you who I am sharing my life with and I honestly think I could never be as close to anyone else the same way I am with you. Thank you for everything you've done and I swear that I will do my best to make you feel the same comfortability and happinness as I do with you till the very last second you let me stay in your world. Every achievement, success, and little victories I'll ever achieve in my life I will be sure to share it with you, Celyn\n\nI love you. \nAlways\n\nBenz.",
+  "HI baby!! \n\nI am so proud you survived your first semester as a college student!! I am sure you did well and I can't be helped but be proud of that!! I'm always rooting for you babyyy mwaa\n\n Yung pogi"
+
+];
+let zTop = 200;
+const cards = LETTERS.map((text, i) => {
+  const c = document.createElement("div");
+  c.className = "card-letter";
+  c.tabIndex = 0;
+  const t = document.createElement("div");
+  t.className = "letter-text";
+  t.style.whiteSpace = "pre-line";
+  t.textContent = text;
+  c.append(t);
+  document.getElementById("letters").append(c);
+  return c;
+});
+function tuck(c) {
+  const i = cards.indexOf(c);
+  c.open = false;
+  c.classList.remove("up");
+  c.style.zIndex = 100 - i;
+  c.style.transform = `translate(calc(${60 + i * 9}px - 100%), calc(-50% + ${i * 9}px)) rotate(${-4 + i * 2}deg)`;
+}
+function show(c) {
+  const i = cards.indexOf(c);
+  c.open = true;
+  c.classList.add("up");
+  c.style.zIndex = ++zTop;
+  c.style.transform = `translate(calc(max(90px, 50vw - 50%) + ${(i % 3 - 1) * 10}px), -50%) rotate(${(i % 3 - 1) * 3}deg)`;
+}
+function tap(c) {
+  if (!c.open) show(c);
+  else if (+c.style.zIndex === zTop) tuck(c);
+  else show(c);
+}
+cards.forEach(c => {
+  tuck(c);
+  c.addEventListener("click", e => { e.stopPropagation(); tap(c); });
+  c.addEventListener("keydown", e => { if (e.key === "Enter") tap(c); });
+});
+document.addEventListener("click", () => cards.forEach(tuck));
+</script>
+</body>
+</html>

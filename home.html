@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Cel</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html,body{margin:0;min-height:100%}
+body{
+  font:21px/1.5 Gaegu,cursive;
+  color:#222;
+  background:repeating-linear-gradient(0deg,#0000 0 3px,#ffffff38 3px 5px),repeating-linear-gradient(90deg,#0000 0 3px,#6b8f4530 3px 5px),#c5d89a;
+  background-attachment:fixed
+}
+main{max-width:900px;margin:0 auto;padding:2rem 1rem 3rem}
+h1{text-align:center;font-size:2.4rem;margin:0 0 1.5rem;font-weight:700}
+
+/* photo slots */
+.wall{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 24px;margin:0 0 2.5rem}
+.polaroid{
+  width:min(190px,42vw);
+  background:#f8f1e6;
+  padding:10px 10px 0;
+  box-shadow:3px 4px 12px #0005;
+  transform:rotate(var(--tilt));
+  transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s ease
+}
+.polaroid:hover{transform:rotate(0) scale(1.05);box-shadow:6px 14px 28px #0004}
+.polaroid .pic{
+  aspect-ratio:1;
+  background:#e6dccb;
+  display:grid;place-items:center;
+  text-align:center;
+  color:#8a7c66;
+  overflow:hidden
+}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid figcaption{height:46px;display:grid;place-items:center;font-weight:700}
+
+/* button to the letters page */
+.go{text-align:center;margin:0 0 3rem}
+.go a{
+  display:inline-block;
+  background:#f8f1e6;
+  color:#222;
+  text-decoration:none;
+  font-weight:700;
+  padding:.6rem 1.6rem;
+  box-shadow:3px 4px 12px #0005;
+  transform:rotate(-2deg);
+  transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s ease
+}
+.go a:hover{transform:rotate(0) scale(1.06);box-shadow:6px 14px 28px #0004}
+a:focus-visible{outline:3px solid #2f5fb3;outline-offset:3px}
+
+/* playlist */
+.playlist{max-width:700px;margin:0 auto}
+.playlist h2{text-align:center;font-size:1.6rem;margin:0 0 .75rem}
+.playlist iframe{display:block;width:100%;height:480px;border:0;border-radius:12px;box-shadow:3px 4px 12px #0005}
+.empty{background:#f8f1e6;padding:1.5rem;text-align:center;box-shadow:3px 4px 12px #0005}
+@media(prefers-reduced-motion:reduce){.polaroid,.go a{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>For you, Cel</h1>
+
+  <section class="wall" id="wall" aria-label="Photos of us"></section>
+
+  <p class="go"><a href="Sliding letter demo.html">Read my letters</a></p>
+
+  <section class="playlist">
+    <h2>Our playlist</h2>
+    <div id="player"></div>
+  </section>
+</main>
+<script>
+// 1) PHOTOS: put your image files next to this page and list them here.
+//    Leave src empty ("") to keep an empty slot. Add or remove lines freely.
+const PHOTOS = [
+  { src: "images/Morph.jpeg", caption: "Second 1st date" },
+  { src: "images/Reading nook.jpeg", caption: "hala nagbasa sila !" },
+  { src: "images/Kanto.jpeg", caption: "aral-aralan yan?" },
+  { src: "images/Pauwi from Calasio.jpeg", caption: "si birthday boy" },
+  { src: "images/NBS.jpeg", caption: "kiki and titi" },
+  { src: "images/Blue52.jpeg", caption: "us" },
+  { src: "images/Mesh.jpeg", caption: "Our first pic" }
+];
+
+// 2) PLAYLIST: in Spotify, open your playlist > Share > Copy link.
+//    The link looks like https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=...
+//    Paste the long ID between /playlist/ and ? below.
+const PLAYLIST_ID = "72E5zUPk3r3yZQUDvfX8zg";
+
+const wall = document.getElementById("wall");
+PHOTOS.forEach((p, i) => {
+  const f = document.createElement("figure");
+  f.className = "polaroid";
+  f.style.margin = "0";
+  f.style.setProperty("--tilt", ((i % 4) - 1.5) * 2.5 + "deg");
+  const pic = document.createElement("div");
+  pic.className = "pic";
+  if (p.src) {
+    const img = document.createElement("img");
+    img.src = p.src;
+    img.alt = p.caption || "A photo of us";
+    pic.append(img);
+  } else {
+    pic.textContent = "your photo here";
+  }
+  const cap = document.createElement("figcaption");
+  cap.textContent = p.caption || "";
+  f.append(pic, cap);
+  wall.append(f);
+});
+
+const player = document.getElementById("player");
+if (PLAYLIST_ID) {
+  const fr = document.createElement("iframe");
+  fr.src = "https://open.spotify.com/embed/playlist/" + PLAYLIST_ID + "?theme=0";
+  fr.title = "Our Spotify playlist";
+  fr.loading = "lazy";
+  fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  player.append(fr);
+} else {
+  player.className = "empty";
+  player.textContent = "Paste your Spotify playlist ID into PLAYLIST_ID in this file and the player shows up here.";
+}
+</script>
+</body>
+</html>
